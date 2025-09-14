@@ -1,0 +1,171 @@
+body {
+    background: #ffe6f0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container (text box) */
+#container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 24px rgba(255,0,76,0.1);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    margin: 120px auto 0 auto; /* ऊपर से gap बड़ा */
+}
+
+#message {
+    font-size: 1.25rem;
+    color: #d72660;
+    margin-bottom: 32px;
+    min-height: 80px;
+    transition: color 0.4s;
+}
+
+#note {
+    color: #222;
+    font-size: 1.1rem;
+    margin-top: 16px;
+    display: none;
+}
+
+button {
+    background: #d72660;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 12px 36px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: bold;
+}
+button:hover { background: #a81d4c; }
+
+/* Hearts */
+.floating-heart {
+    position: fixed;
+    left: 50vw;
+    bottom: 20px;
+    color: #ff3a5e;
+    font-size: 2.5rem;
+    opacity: 0.8;
+    animation: floatUp 5s linear infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0%   {opacity: 0; transform: translateY(0) scale(1);}
+    10%  {opacity: 1;}
+    80%  {opacity: 1; transform: translateY(-600px) scale(1.4);}
+    100% {opacity: 0; transform: translateY(-900px) scale(1.5);} /* और ऊपर तक */
+}
+
+/* Balloons */
+.balloon {
+    position: fixed;
+    bottom: -120px;
+    width: 60px;
+    height: 90px;
+    background: radial-gradient(circle at 30px 30px, #ffb347 60%, #ff7675 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    z-index: 1;
+    opacity: 0.85;
+    animation: flyBalloon 10s linear infinite;
+}
+.balloon:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -35px;
+    width: 2px;
+    height: 35px;
+    background: #555;
+    transform: translateX(-50%);
+}
+
+@keyframes flyBalloon {
+    0%   {opacity: 0; transform: translateY(0) translateX(0) rotate(-5deg);}
+    10%  {opacity: 1;}
+    50%  {opacity: 1; transform: translateY(-400px) translateX(20px) rotate(3deg);}
+    80%  {opacity: 0.8; transform: translateY(-700px) translateX(-20px) rotate(-2deg);}
+    100% {opacity: 0; transform: translateY(-1000px) translateX(0) rotate(-5deg);} /* fade out + और ऊपर */
+}
+
+/* Flowers */
+#flowers {
+    display: none;
+    position: relative;
+    width: 100%;
+    margin: 50px auto 0;
+    min-height: 170px;
+    z-index: 3;
+    text-align:center;
+}
+.flower {
+    display:inline-block;
+    margin:0 10px;
+    position:relative;
+    vertical-align:bottom;
+    width:50px;
+    height:120px;
+}
+.petal {
+    width:32px;
+    height:32px;
+    background: radial-gradient(circle at 10px 10px, #ffe6f0 60%, #d72660 100%);
+    border-radius:50% 40% 50% 40%/40% 50% 40% 50%;
+    position:absolute;
+}
+.petal1 {transform: rotate(0deg) translateY(-17px);}
+.petal2 {transform: rotate(72deg) translateY(-17px);}
+.petal3 {transform: rotate(144deg) translateY(-17px);}
+.petal4 {transform: rotate(216deg) translateY(-17px);}
+.petal5 {transform: rotate(288deg) translateY(-17px);}
+.center {
+    width:24px;
+    height:24px;
+    background:#ffb347;
+    border-radius:50%;
+    position:absolute;
+    left:6px;
+    top:6px;
+    z-index:1;
+}
+.stem {
+    width:5px;
+    height:60px;
+    background:#228B22;
+    position:absolute;
+    left:22px;
+    top:32px;
+    border-radius:2px;
+}
+.leaf {
+    width:16px;
+    height:8px;
+    background:#7ed957;
+    border-radius:50%/50%;
+    position:absolute;
+    top:60px;
+}
+.leaf.left { left:6px; transform: rotate(-30deg);}
+.leaf.right { left:28px; transform: rotate(30deg);}
+
+/* Moon line */
+#moonline {
+    display:none;
+    font-size:1.2rem;
+    color:#888;
+    margin-top:18px;
+    font-style:italic;
+    text-align:center;
+    letter-spacing:1px;
+}

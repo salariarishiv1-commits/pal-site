@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Pallavi (Madam_ji)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #ffe6f0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        #container {
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 8px 24px rgba(255,0,76,0.1);
+            min-width: 320px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin: 80px auto 0 auto;
+        }
+        #message { font-size: 1.25rem; color: #d72660; margin-bottom: 32px; min-height: 80px; }
+        #note { color: #222; font-size: 1.1rem; margin-top: 16px; display: none; }
+        button {
+            background: #d72660; color:#fff; border:none; border-radius:24px;
+            padding:12px 36px; font-size:1rem; cursor:pointer; font-weight:bold;
+        }
+        button:hover { background:#a81d4c; }
+
+        .floating-heart {
+            position: fixed; bottom:20px; color:#ff3a5e; font-size:2.5rem;
+            opacity:0.8; animation: floatUp 4s linear infinite; pointer-events:none;
+        }
+        @keyframes floatUp {
+            0%{opacity:0; transform:translateY(0) scale(1);}
+            10%{opacity:1;} 80%{opacity:1;}
+            100%{opacity:0; transform:translateY(-500px) scale(1.2);}
+        }
+        .balloon {
+            position: fixed; bottom:-120px; width:60px; height:90px;
+            background: radial-gradient(circle at 30px 30px, #ffb347 60%, #ff7675 100%);
+            border-radius:50%/60% 60% 40% 40%; opacity:0.85;
+            animation: flyBalloon 8s linear infinite;
+        }
+        .balloon:after { content:''; position:absolute; left:50%; bottom:-35px; width:2px; height:35px; background:#555; transform:translateX(-50%); }
+        @keyframes flyBalloon {
+            0%{transform:translateY(0) translateX(0) rotate(-5deg);}
+            50%{transform:translateY(-300px) translateX(30px) rotate(3deg);}
+            100%{transform:translateY(-600px) translateX(-10px) rotate(-5deg);}
+        }
+
+        #flowers{display:none; margin:40px auto; text-align:center; min-height:170px;}
+        .flower{display:inline-block; margin:0 10px; position:relative; width:50px; height:120px;}
+        .petal{width:32px; height:32px; border-radius:50%; position:absolute;}
+        .petal1{transform:rotate(0deg) translateY(-17px);} .petal2{transform:rotate(72deg) translateY(-17px);}
+        .petal3{transform:rotate(144deg) translateY(-17px);} .petal4{transform:rotate(216deg) translateY(-17px);}
+        .petal5{transform:rotate(288deg) translateY(-17px);}
+        .center{width:24px; height:24px; border-radius:50%; position:absolute; left:6px; top:6px;}
+        .stem{width:5px; height:60px; background:#228B22; position:absolute; left:22px; top:32px;}
+        .leaf{width:16px; height:8px; background:#7ed957; border-radius:50%; position:absolute; top:60px;}
+        .leaf.left{left:6px; transform:rotate(-30deg);} .leaf.right{left:28px; transform:rotate(30deg);}
+
+        #moonline { display:none; font-size:1.2rem; color:#0000ff; margin-top:18px; font-style:italic; text-align:center; }
+        #slideshow { display:none; margin-top:20px; }
+        #slideshow img { max-width:90%; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+    <!-- Background music -->
+    <audio id="bgm" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        <div id="message"></div>
+        <div id="note"></div>
+        <button id="nextBtn">Next</button>
+        <div id="flowers"></div>
+        <div id="slideshow"></div>
+        <div id="moonline">the moon is beautiful, isn't it?</div>
+    </div>
+
+    <script>
+        const messages = [
+            "Hey Pallavi, I just wanted to share something with you...",
+            "You are truly amazing.",
+            "Your smile lights up my world.",
+            "Every moment spent with you is special.",
+            "Kabhi agar mera dimaag kharab ho jaye toh mujhe samjane ki koshish krna, Qki tumhari sun bhi leta hun aur maan bhi leta hun.",
+            "Now I understand why Google is so smart it might be looking for someone like you.",
+            "You deserve all the happiness in the world.",
+            "No matter what, I'll always be here for you.",
+            "You are the best-est ever,yeh I just made up a word for you!",
+            "And... there's something more I wish to say:"
+        ];
+
+        const note = "Pallavi, my feelings for you are real and true.<br>With all my heart, I want you to know how much you mean to me.<br><b>No matter what, you will always be the best, Madam_ji. 💖</b>";
+
+        let idx = 0;
+        const messageDiv = document.getElementById('message');
+        const noteDiv = document.getElementById('note');
+        const nextBtn = document.getElementById('nextBtn');
+        const flowersDiv = document.getElementById('flowers');
+        const moonLine = document.getElementById('moonline');
+        const bgm = document.getElementById('bgm');
+        const slideshowDiv = document.getElementById('slideshow');
+        let musicStarted = false;
+
+        // Slideshow images
+        const images = ["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg","img6.jpg","img7.jpg","img8.jpg"];
+        let imgIndex = 0;
+        let slideshowInterval = null;
+
+        function showSlideshowOnce() {
+            slideshowDiv.style.display = "block";
+            slideshowDiv.innerHTML = `<img src="${images[imgIndex]}" alt="slide">`;
+            imgIndex = (imgIndex + 1) % images.length;
+        }
+
+        function startSlideshow() {
+            if (slideshowInterval) return;
+            showSlideshowOnce();
+            slideshowInterval = setInterval(showSlideshowOnce, 3000);
+        }
+
+        function showNext() {
+            if (idx < messages.length) {
+                messageDiv.textContent = messages[idx];
+                noteDiv.style.display = "none";
+                flowersDiv.style.display = "none";
+                slideshowDiv.style.display = "none";
+                moonLine.style.display = "none";
+                idx++;
+                if (idx === messages.length) nextBtn.textContent = "Continue"; // changed here
+            } else {
+                messageDiv.textContent = "";
+                noteDiv.innerHTML = note;
+                noteDiv.style.display = "block";
+                nextBtn.style.display = "none";
+                showFlowers();
+                startSlideshow(); // slideshow now starts at surprise
+                setTimeout(()=> moonLine.style.display = "block", 900);
+            }
+        }
+
+        nextBtn.addEventListener('click', function(){
+            if (!musicStarted) { musicStarted = true; bgm.play().catch(()=>{}); }
+            showNext();
+        });
+
+        // Hearts
+        function randomBetween(a,b){ return a + Math.random()*(b-a); }
+        function spawnHeart(){
+            let heart = document.createElement("div");
+            heart.className="floating-heart"; heart.textContent="💖";
+            heart.style.left=`${randomBetween(10,90)}vw`;
+            heart.style.fontSize=`${randomBetween(2,4)}rem`;
+            heart.style.opacity=randomBetween(0.6,1).toFixed(2);
+            heart.style.animationDuration=`${randomBetween(3,5)}s`;
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),5000);
+        }
+        setInterval(spawnHeart,800);
+
+        // Balloons
+        function spawnBalloon(){
+            let colors=[
+                'radial-gradient(circle at 30px 30px, #ffb347 60%, #ff7675 100%)',
+                'radial-gradient(circle at 24px 24px, #a3cef1 60%, #4361ee 100%)',
+                'radial-gradient(circle at 20px 20px, #ffb6b9 60%, #fa709a 100%)',
+                'radial-gradient(circle at 30px 28px, #caff70 60%, #228B22 100%)'
+            ];
+            let balloon=document.createElement("div");
+            balloon.className="balloon";
+            balloon.style.left=`${randomBetween(5,90)}vw`;
+            balloon.style.background=colors[Math.floor(Math.random()*colors.length)];
+            balloon.style.animationDuration=`${randomBetween(6,9)}s`;
+            document.body.appendChild(balloon);
+            setTimeout(()=>balloon.remove(),9000);
+        }
+        setInterval(spawnBalloon,1700);
+
+        // Flowers
+        function showFlowers(){
+            flowersDiv.style.display="block"; flowersDiv.innerHTML="";
+            for (let i=0;i<7;i++){
+                let flower=document.createElement("div"); flower.className="flower";
+                for (let j=1;j<=5;j++){
+                    let petal=document.createElement("div"); petal.className="petal petal"+j;
+                    petal.style.background=(i%2==0)
+                        ?"radial-gradient(circle at 10px 10px, #ffe6f0 60%, #d72660 100%)"
+                        :"radial-gradient(circle at 10px 10px, #fceabb 60%, #f8b500 100%)";
+                    flower.appendChild(petal);
+                }
+                let center=document.createElement("div"); center.className="center";
+                center.style.background=(i%3==0)?"#ffb347":"#fa709a";
+                flower.appendChild(center);
+                flower.appendChild(Object.assign(document.createElement("div"),{className:"stem"}));
+                flower.appendChild(Object.assign(document.createElement("div"),{className:"leaf left"}));
+                flower.appendChild(Object.assign(document.createElement("div"),{className:"leaf right"}));
+                flowersDiv.appendChild(flower);
+            }
+        }
+
+        showNext();
+    </script>
+</body>
+</html>
